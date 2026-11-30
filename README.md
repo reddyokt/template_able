@@ -1,66 +1,140 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel 12 + Able Pro Blade Template
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Template dasar Laravel 12 dengan layout dan komponen UI **Able Pro Bootstrap 5** yang siap digunakan untuk project baru.
 
-## About Laravel
+Repository ini dibuat agar pembuatan project Laravel baru menjadi lebih cepat. Tidak perlu memulai dari awal karena struktur Laravel, layout Blade, asset theme, dashboard, dan dokumentasi sudah tersedia.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel Framework 12
+- PHP 8.2+
+- Layout Blade Able Pro
+- Bootstrap 5
+- Responsive admin dashboard
+- Sidebar, header, footer, dan theme customizer
+- Asset CSS, JavaScript, font, icon, dan gambar
+- Contoh dashboard
+- Demo halaman dan komponen Able Pro
+- Aturan penggunaan theme untuk developer dan AI coding agent
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Demo
 
-## Learning Laravel
+Setelah project dijalankan, buka:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```text
+http://127.0.0.1:8000/
+atau:
+http://127.0.0.1:8000/dashboard
+Instalasi
+Clone repository:
+git clone https://github.com/reddyokt/template_able.git nama-project
+cd nama-project
+Install dependency Laravel:
+composer install
+Buat file environment.
+Windows
+copy .env.example .env
+Linux/macOS
+cp .env.example .env
+Generate application key:
+php artisan key:generate
+Jalankan migration:
+php artisan migrate
+Jalankan aplikasi:
+php artisan serve
+Buka:
+http://127.0.0.1:8000
+Struktur Theme
+resources/views/layouts/app.blade.php
+Layout utama Able Pro yang wajib digunakan oleh halaman Blade.
+resources/views/dashboard.blade.php
+Contoh halaman dashboard yang sudah menggunakan layout Able Pro.
+public/assets/
+Asset CSS, JavaScript, font, icon, gambar, dan plugin theme.
+public/able-pro/
+Demo HTML asli Able Pro yang dapat digunakan sebagai referensi komponen dan halaman.
+AGENTS.md
+Aturan wajib untuk developer dan AI coding agent.
+docs/THEME-GUIDELINES.md
+Panduan lengkap penggunaan Able Pro Theme.
+Membuat Halaman Baru
+Semua halaman admin baru wajib menggunakan layout yang sudah tersedia:
+@extends('layouts.app')
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+@section('title', 'Halaman Baru')
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Judul Halaman</h5>
+                </div>
 
-## Laravel Sponsors
+                <div class="card-body">
+                    Isi halaman di sini.
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+Tambahkan route di routes/web.php:
+use Illuminate\Support\Facades\Route;
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Route::view('/users', 'users.index')->name('users.index');
+Aturan Penggunaan Theme
+Setiap halaman wajib menggunakan layout Able Pro yang sudah tersedia.
+Dilarang membuat layout sendiri seperti:
+- layouts/master.blade.php
+- layouts/admin.blade.php
+- layouts/dashboard.blade.php
+- Sidebar baru
+- Header baru
+- Footer baru
+- Theme atau framework UI lain
+Gunakan:
+@extends('layouts.app')
+Gunakan komponen, class, warna, typography, spacing, icon, card, table, form, modal, dan plugin dari Able Pro.
+Pengecualian
+Layout atau komponen baru hanya boleh dibuat apabila fitur yang dibutuhkan benar-benar tidak tersedia di Able Pro.
+Jika terdapat pengecualian:
+1. Pastikan komponen Able Pro sudah dicari terlebih dahulu.
+2. Jelaskan alasan komponen baru diperlukan.
+3. Tetap ikuti gaya visual Able Pro.
+4. Buat component atau partial sekecil dan sereusable mungkin.
+5. Jangan mengganti layout global tanpa persetujuan.
+Panduan lengkap tersedia di:
+docs/THEME-GUIDELINES.md
+Asset Theme
+Gunakan helper Laravel untuk memanggil asset:
+<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<img src="{{ asset('assets/images/logo-dark.svg') }}" alt="Logo">
+Hindari penggunaan path relatif seperti:
+../assets/css/style.css
+Frontend Dependency
+Layout utama menggunakan asset theme yang sudah tersedia di public/assets, sehingga halaman dashboard dapat langsung digunakan tanpa proses build frontend tambahan.
+Jika membutuhkan dependency frontend Laravel standar:
+npm install
+npm run dev
+Testing
+Jalankan test Laravel:
+php artisan test
+Validasi Blade:
+php artisan view:cache
+Environment
+File .env tidak disertakan ke repository. Gunakan .env.example sebagai acuan konfigurasi environment.
+Jangan commit:
+- .env
+- credential database
+- API key
+- token
+- password
+- file sensitif lainnya
+Lisensi Theme
+Able Pro merupakan theme pihak ketiga. Asset dan komponen theme harus digunakan sesuai lisensi pembelian dan ketentuan lisensi dari sumber resmi theme.
+Jangan mendistribusikan ulang asset theme di luar hak penggunaan lisensi yang dimiliki.
+Author
+Created by reddyokt
+Repository:
+https://github.com/reddyokt/template_able
