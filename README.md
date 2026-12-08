@@ -7,8 +7,8 @@ Template Laravel 12 dengan Able Pro Bootstrap 5 yang sudah dipisahkan menjadi la
 | URL | Layout |
 | --- | --- |
 | `/` | Front/landing page |
-| `/dashboard` | Dashboard dengan vertical navigation |
-| `/dashboard/horizontal` | Dashboard dengan horizontal navigation |
+| `/dashboard` | Dashboard default dengan horizontal navigation |
+| `/dashboard/horizontal` | Alias dashboard dengan horizontal navigation |
 
 ## Instalasi
 
@@ -38,7 +38,7 @@ Buka `http://127.0.0.1:8000`.
 ## Struktur Layout
 
 - `resources/views/layouts/front.blade.php` — layout landing page.
-- `resources/views/layouts/app.blade.php` — layout dashboard vertical.
+- `resources/views/layouts/app.blade.php` — layout dashboard vertical untuk kebutuhan khusus.
 - `resources/views/layouts/horizontal.blade.php` — layout dashboard horizontal.
 - `resources/views/layouts/partials/` — partial sidebar, topbar, footer, customizer, dan scripts.
 - `resources/views/dashboard/partials/content.blade.php` — konten dashboard yang dipakai ulang oleh dua mode navigasi.

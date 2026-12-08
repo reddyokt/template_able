@@ -8,7 +8,7 @@ Template ini dibuat agar setiap project baru memiliki tampilan yang konsisten. K
 
 ### 1. Gunakan layout yang sesuai
 
-Halaman admin standar harus mewarisi layout vertical utama:
+Halaman admin standar pada template ini menggunakan layout horizontal sebagai default. Layout vertical tersedia untuk kebutuhan khusus:
 
 ```blade
 @extends('layouts.app')

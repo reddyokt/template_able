@@ -15,9 +15,9 @@ Buka `http://127.0.0.1:8000/`, `/dashboard`, atau `/dashboard/horizontal`.
 ## Struktur theme
 
 - `resources/views/layouts/front.blade.php` — layout landing page.
-- `resources/views/layouts/app.blade.php` — layout dashboard vertical.
+- `resources/views/layouts/app.blade.php` — layout dashboard vertical untuk kebutuhan khusus.
 - `resources/views/layouts/horizontal.blade.php` — layout dashboard horizontal.
-- `resources/views/dashboard.blade.php` — contoh dashboard vertical.
+- `resources/views/dashboard.blade.php` — dashboard default dengan horizontal navigation.
 - `resources/views/dashboard/horizontal.blade.php` — contoh dashboard horizontal.
 - `public/assets/` — asset CSS, JavaScript, font, dan gambar yang dipakai Blade.
 - `public/able-pro/` — demo HTML asli dari paket theme untuk referensi komponen dan halaman.
