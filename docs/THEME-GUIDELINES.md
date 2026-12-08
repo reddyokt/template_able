@@ -6,9 +6,9 @@ Template ini dibuat agar setiap project baru memiliki tampilan yang konsisten. K
 
 ## Prinsip wajib
 
-### 1. Gunakan layout global
+### 1. Gunakan layout yang sesuai
 
-Semua halaman Blade yang membutuhkan tampilan admin harus mewarisi layout utama:
+Halaman admin standar harus mewarisi layout vertical utama:
 
 ```blade
 @extends('layouts.app')
@@ -20,7 +20,7 @@ Semua halaman Blade yang membutuhkan tampilan admin harus mewarisi layout utama:
 @endsection
 ```
 
-Layout tersebut sudah menyediakan struktur HTML, sidebar, header, footer, theme customizer, CSS, JavaScript, font, dan asset Able Pro.
+Layout tersebut sudah menyediakan struktur HTML, sidebar, header, footer, theme customizer, CSS, JavaScript, font, dan asset Able Pro. Gunakan `layouts.horizontal` untuk dashboard horizontal dan `layouts.front` untuk halaman publik/landing.
 
 ### 2. Jangan membuat layout sendiri
 
@@ -32,7 +32,7 @@ Tidak boleh membuat file seperti:
 - layout dengan sidebar/header/footer duplikat; atau
 - layout dengan Bootstrap/theme lain.
 
-Gunakan `resources/views/layouts/app.blade.php`. Jika membutuhkan variasi kecil, gunakan section, component, atau partial yang tetap berada dalam layout utama.
+Gunakan `resources/views/layouts/app.blade.php`, `resources/views/layouts/horizontal.blade.php`, atau `resources/views/layouts/front.blade.php` sesuai jenis halaman. Jika membutuhkan variasi baru, gunakan section, component, atau partial yang tetap mengikuti struktur Able Pro.
 
 ### 3. Gunakan komponen theme
 
@@ -117,7 +117,7 @@ Pengecualian **tidak otomatis mengizinkan** pembuatan layout global baru.
 
 ## Checklist review
 
-- [ ] View menggunakan `@extends('layouts.app')`.
+- [ ] View menggunakan layout yang sesuai: `layouts.app`, `layouts.horizontal`, atau `layouts.front`.
 - [ ] Tidak ada sidebar/header/footer baru yang menduplikasi theme.
 - [ ] Komponen visual memakai class dan asset Able Pro.
 - [ ] Asset lokal memakai helper `asset()`.

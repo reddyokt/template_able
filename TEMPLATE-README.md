@@ -1,6 +1,6 @@
 # Laravel 12 + Able Pro Blade Template
 
-Template dasar untuk project Laravel baru dengan layout Able Pro Bootstrap.
+Template dasar untuk project Laravel baru dengan landing page dan dashboard Able Pro Bootstrap.
 
 > **Aturan wajib:** semua halaman harus menggunakan layout Able Pro yang sudah tersedia. Jangan membuat layout/theme sendiri kecuali kebutuhan tersebut memang tidak tersedia di Able Pro. Lihat [panduan theme](docs/THEME-GUIDELINES.md) dan [aturan agent](AGENTS.md).
 
@@ -10,12 +10,15 @@ Template dasar untuk project Laravel baru dengan layout Able Pro Bootstrap.
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000/` atau `/dashboard`.
+Buka `http://127.0.0.1:8000/`, `/dashboard`, atau `/dashboard/horizontal`.
 
 ## Struktur theme
 
-- `resources/views/layouts/app.blade.php` — layout Blade utama Able Pro.
-- `resources/views/dashboard.blade.php` — contoh halaman dashboard.
+- `resources/views/layouts/front.blade.php` — layout landing page.
+- `resources/views/layouts/app.blade.php` — layout dashboard vertical.
+- `resources/views/layouts/horizontal.blade.php` — layout dashboard horizontal.
+- `resources/views/dashboard.blade.php` — contoh dashboard vertical.
+- `resources/views/dashboard/horizontal.blade.php` — contoh dashboard horizontal.
 - `public/assets/` — asset CSS, JavaScript, font, dan gambar yang dipakai Blade.
 - `public/able-pro/` — demo HTML asli dari paket theme untuk referensi komponen dan halaman.
 

@@ -1,140 +1,92 @@
 # Laravel 12 + Able Pro Blade Template
 
-Template dasar Laravel 12 dengan layout dan komponen UI **Able Pro Bootstrap 5** yang siap digunakan untuk project baru.
+Template Laravel 12 dengan Able Pro Bootstrap 5 yang sudah dipisahkan menjadi landing page, dashboard vertical, dan dashboard horizontal.
 
-Repository ini dibuat agar pembuatan project Laravel baru menjadi lebih cepat. Tidak perlu memulai dari awal karena struktur Laravel, layout Blade, asset theme, dashboard, dan dokumentasi sudah tersedia.
+## Route Demo
 
-## Fitur
+| URL | Layout |
+| --- | --- |
+| `/` | Front/landing page |
+| `/dashboard` | Dashboard dengan vertical navigation |
+| `/dashboard/horizontal` | Dashboard dengan horizontal navigation |
 
-- Laravel Framework 12
-- PHP 8.2+
-- Layout Blade Able Pro
-- Bootstrap 5
-- Responsive admin dashboard
-- Sidebar, header, footer, dan theme customizer
-- Asset CSS, JavaScript, font, icon, dan gambar
-- Contoh dashboard
-- Demo halaman dan komponen Able Pro
-- Aturan penggunaan theme untuk developer dan AI coding agent
+## Instalasi
 
-## Demo
-
-Setelah project dijalankan, buka:
-
-```text
-http://127.0.0.1:8000/
-atau:
-http://127.0.0.1:8000/dashboard
-Instalasi
-Clone repository:
+```bash
 git clone https://github.com/reddyokt/template_able.git nama-project
 cd nama-project
-Install dependency Laravel:
 composer install
-Buat file environment.
-Windows
-copy .env.example .env
-Linux/macOS
+```
+
+Buat environment dan application key:
+
+```bash
 cp .env.example .env
-Generate application key:
 php artisan key:generate
-Jalankan migration:
-php artisan migrate
+```
+
+Di Windows, gunakan `copy .env.example .env` sebagai pengganti `cp`.
+
 Jalankan aplikasi:
+
+```bash
 php artisan serve
-Buka:
-http://127.0.0.1:8000
-Struktur Theme
-resources/views/layouts/app.blade.php
-Layout utama Able Pro yang wajib digunakan oleh halaman Blade.
-resources/views/dashboard.blade.php
-Contoh halaman dashboard yang sudah menggunakan layout Able Pro.
-public/assets/
-Asset CSS, JavaScript, font, icon, gambar, dan plugin theme.
-public/able-pro/
-Demo HTML asli Able Pro yang dapat digunakan sebagai referensi komponen dan halaman.
-AGENTS.md
-Aturan wajib untuk developer dan AI coding agent.
-docs/THEME-GUIDELINES.md
-Panduan lengkap penggunaan Able Pro Theme.
-Membuat Halaman Baru
-Semua halaman admin baru wajib menggunakan layout yang sudah tersedia:
+```
+
+Buka `http://127.0.0.1:8000`.
+
+## Struktur Layout
+
+- `resources/views/layouts/front.blade.php` — layout landing page.
+- `resources/views/layouts/app.blade.php` — layout dashboard vertical.
+- `resources/views/layouts/horizontal.blade.php` — layout dashboard horizontal.
+- `resources/views/layouts/partials/` — partial sidebar, topbar, footer, customizer, dan scripts.
+- `resources/views/dashboard/partials/content.blade.php` — konten dashboard yang dipakai ulang oleh dua mode navigasi.
+- `public/assets/` — asset CSS, JavaScript, font, icon, dan gambar Able Pro.
+- `public/able-pro/` — demo HTML Able Pro untuk referensi komponen.
+
+## Membuat Halaman
+
+Halaman admin standar menggunakan layout vertical:
+
+```blade
 @extends('layouts.app')
 
 @section('title', 'Halaman Baru')
 
 @section('content')
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">Judul Halaman</h5>
-                </div>
-
-                <div class="card-body">
-                    Isi halaman di sini.
-                </div>
-            </div>
-        </div>
+    <div class="card">
+        <div class="card-body">Isi halaman</div>
     </div>
 @endsection
-Tambahkan route di routes/web.php:
-use Illuminate\Support\Facades\Route;
+```
 
-Route::view('/users', 'users.index')->name('users.index');
-Aturan Penggunaan Theme
-Setiap halaman wajib menggunakan layout Able Pro yang sudah tersedia.
-Dilarang membuat layout sendiri seperti:
-- layouts/master.blade.php
-- layouts/admin.blade.php
-- layouts/dashboard.blade.php
-- Sidebar baru
-- Header baru
-- Footer baru
-- Theme atau framework UI lain
-Gunakan:
-@extends('layouts.app')
-Gunakan komponen, class, warna, typography, spacing, icon, card, table, form, modal, dan plugin dari Able Pro.
-Pengecualian
-Layout atau komponen baru hanya boleh dibuat apabila fitur yang dibutuhkan benar-benar tidak tersedia di Able Pro.
-Jika terdapat pengecualian:
-1. Pastikan komponen Able Pro sudah dicari terlebih dahulu.
-2. Jelaskan alasan komponen baru diperlukan.
-3. Tetap ikuti gaya visual Able Pro.
-4. Buat component atau partial sekecil dan sereusable mungkin.
-5. Jangan mengganti layout global tanpa persetujuan.
-Panduan lengkap tersedia di:
-docs/THEME-GUIDELINES.md
-Asset Theme
-Gunakan helper Laravel untuk memanggil asset:
-<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+Untuk halaman yang membutuhkan navigasi horizontal, gunakan `@extends('layouts.horizontal')`. Halaman publik/landing menggunakan `@extends('layouts.front')`.
 
+Gunakan route Laravel untuk link internal dan helper asset untuk asset theme:
+
+```blade
+<a href="{{ route('dashboard') }}">Dashboard</a>
 <img src="{{ asset('assets/images/logo-dark.svg') }}" alt="Logo">
-Hindari penggunaan path relatif seperti:
-../assets/css/style.css
-Frontend Dependency
-Layout utama menggunakan asset theme yang sudah tersedia di public/assets, sehingga halaman dashboard dapat langsung digunakan tanpa proses build frontend tambahan.
-Jika membutuhkan dependency frontend Laravel standar:
-npm install
-npm run dev
-Testing
-Jalankan test Laravel:
-php artisan test
-Validasi Blade:
+```
+
+## Panduan Theme
+
+Gunakan komponen, class, warna, spacing, icon, card, table, form, modal, dan plugin dari Able Pro. Jangan membuat sidebar, header, footer, atau framework UI baru jika komponen theme sudah tersedia.
+
+Panduan lengkap tersedia di [`docs/THEME-GUIDELINES.md`](docs/THEME-GUIDELINES.md), sedangkan aturan coding agent tersedia di [`AGENTS.md`](AGENTS.md).
+
+## Validasi
+
+```bash
 php artisan view:cache
-Environment
-File .env tidak disertakan ke repository. Gunakan .env.example sebagai acuan konfigurasi environment.
-Jangan commit:
-- .env
-- credential database
-- API key
-- token
-- password
-- file sensitif lainnya
-Lisensi Theme
-Able Pro merupakan theme pihak ketiga. Asset dan komponen theme harus digunakan sesuai lisensi pembelian dan ketentuan lisensi dari sumber resmi theme.
-Jangan mendistribusikan ulang asset theme di luar hak penggunaan lisensi yang dimiliki.
-Author
-Created by reddyokt
-Repository:
+php artisan test
+```
+
+## Lisensi Theme
+
+Able Pro adalah theme pihak ketiga. Gunakan asset sesuai lisensi pembelian dari sumber resminya dan jangan mendistribusikan asset theme di luar hak penggunaan yang dimiliki.
+
+## Repository
+
 https://github.com/reddyokt/template_able
