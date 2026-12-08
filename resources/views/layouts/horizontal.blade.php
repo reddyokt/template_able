@@ -9,6 +9,6 @@
 @include('layouts.partials.dashboard.customizer')
 @include('layouts.partials.dashboard.scripts')
 <script src="{{ asset('assets/js/layout-horizontal.js') }}"></script>
-<script>main_layout_change('horizontal');</script>
+<script>localStorage.setItem('layout', 'horizontal'); main_layout_change('horizontal');</script>
 @stack('scripts')
 </body></html>

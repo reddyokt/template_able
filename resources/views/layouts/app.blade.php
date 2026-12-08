@@ -8,6 +8,6 @@
 @include('layouts.partials.dashboard.footer')
 @include('layouts.partials.dashboard.customizer')
 @include('layouts.partials.dashboard.scripts')
-<script>main_layout_change('vertical');</script>
+<script>localStorage.setItem('layout', 'vertical'); main_layout_change('vertical');</script>
 @stack('scripts')
 </body></html>
